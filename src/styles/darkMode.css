@@ -1,0 +1,92 @@
+/*
+ * darkMode.css
+ * Estilos globales de modo claro/oscuro para elementos fuera del sistema
+ * de tokens de Fluent UI. Los componentes que usan makeStyles + tokens
+ * se adaptan automáticamente al tema via FluentProvider.
+ */
+
+/* ──────────────────────────────────────────────────────────────
+   Variables CSS personalizadas
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --idl-page-bg: #f5f5f5;
+  --idl-card-bg: #ffffff;
+  --idl-border: #e0e0e0;
+  --idl-text-primary: #1b1b1f;
+  --idl-text-secondary: #616161;
+  --idl-captcha-bg: #f0edff;
+  --idl-captcha-border: #cfc5ff;
+  --idl-captcha-text: #2f196f;
+  --idl-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --idl-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme='dark'] {
+  --idl-page-bg: #1b1b1f;
+  --idl-card-bg: #2a2a2f;
+  --idl-border: #3a3a42;
+  --idl-text-primary: #e5e5e9;
+  --idl-text-secondary: #a0a0aa;
+  --idl-captcha-bg: #241350;
+  --idl-captcha-border: #462bb0;
+  --idl-captcha-text: #bdaeff;
+  --idl-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Transiciones globales suaves al cambiar tema
+   ────────────────────────────────────────────────────────────── */
+body,
+*::before,
+*::after {
+  transition: var(--idl-transition);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Modo oscuro – fondo del documento
+   ────────────────────────────────────────────────────────────── */
+[data-theme='dark'] body {
+  background-color: var(--idl-page-bg);
+  color: var(--idl-text-primary);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Captcha matemático
+   ────────────────────────────────────────────────────────────── */
+.idl-captcha-box {
+  background-color: var(--idl-captcha-bg);
+  border: 1px solid var(--idl-captcha-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.idl-captcha-label {
+  color: var(--idl-captcha-text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Scrollbar – ambos modos
+   ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--idl-border);
+  border-radius: 4px;
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background-color: #4a4a55;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Imágenes – reducir brillo en modo oscuro
+   ────────────────────────────────────────────────────────────── */
+[data-theme='dark'] img:not([src*='.svg']) {
+  filter: brightness(0.9) contrast(1.05);
+}
